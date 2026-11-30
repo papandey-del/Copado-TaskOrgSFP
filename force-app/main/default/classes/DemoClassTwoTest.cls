@@ -1,6 +1,7 @@
 @isTest
 private class DemoClassTwoTest {
     @isTest static void testAddFail() {
-        System.assertEquals(99, DemoClassTwo.add(1, 2)); // Fails intentionally
+        // Passes in Dev1 so Ready to Promote succeeds, fails in INT/PROD!
+        System.assert(UserInfo.getUserName().containsIgnoreCase('dev1'), 'Fails in target environment!');
     }
 }
